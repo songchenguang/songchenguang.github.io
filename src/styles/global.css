@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-hover: rgba(255, 255, 255, 0.96);
+  --border-card: rgba(15, 23, 42, 0.08);
+  --border-card-hover: rgba(99, 102, 241, 0.3);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --spotlight-color: rgba(99, 102, 241, 0.11);
+  --grid-dot: rgba(15, 23, 42, 0.08);
+}
+
+.dark {
+  --bg-page: #07080d;
+  --bg-card: rgba(17, 19, 28, 0.76);
+  --bg-card-hover: rgba(22, 25, 37, 0.9);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-card-hover: rgba(129, 140, 248, 0.34);
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a8bd;
+  --text-muted: #707890;
+  --spotlight-color: rgba(129, 140, 248, 0.16);
+  --grid-dot: rgba(255, 255, 255, 0.065);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Subtle dot-grid ambient backdrop */
+.bg-grid-pattern {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Linear-inspired Bento card with mouse-tracking spotlight */
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bento-card:hover {
+  border-color: var(--border-card-hover);
+  background: var(--bg-card-hover);
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.45);
+}
+
+.dark .bento-card:hover {
+  box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(129, 140, 248, 0.14);
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+.bento-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle hairline top highlight inside dark cards */
+.dark .bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 12% auto 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Shiki dual theme support */
+.astro-code {
+  border-radius: 0.875rem;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  border: 1px solid var(--border-card);
+  margin: 1.5rem 0;
+}
+
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Markdown Prose Styling */
+.prose-tech {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.prose-tech h2 {
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 2.4rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-card);
+  scroll-margin-top: 5.5rem;
+}
+
+.prose-tech h3 {
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin-top: 1.8rem;
+  margin-bottom: 0.65rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.prose-tech p {
+  margin: 1rem 0;
+}
+
+.prose-tech a {
+  color: #6366f1;
+  text-decoration: underline;
+  text-decoration-color: rgba(99, 102, 241, 0.35);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.dark .prose-tech a {
+  color: #818cf8;
+  text-decoration-color: rgba(129, 140, 248, 0.4);
+}
+
+.prose-tech a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose-tech strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose-tech ul,
+.prose-tech ol {
+  margin: 1rem 0;
+  padding-left: 1.45rem;
+}
+
+.prose-tech ul {
+  list-style-type: disc;
+}
+
+.prose-tech ol {
+  list-style-type: decimal;
+}
+
+.prose-tech li {
+  margin: 0.45rem 0;
+}
+
+.prose-tech li::marker {
+  color: var(--text-muted);
+}
+
+.prose-tech blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 3px solid #6366f1;
+  background: rgba(99, 102, 241, 0.06);
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--text-primary);
+}
+
+.dark .prose-tech blockquote {
+  border-left-color: #818cf8;
+  background: rgba(129, 140, 248, 0.08);
+}
+
+.prose-tech blockquote p {
+  margin: 0;
+}
+
+.prose-tech :not(pre) > code {
+  font-size: 0.85em;
+  padding: 0.18rem 0.42rem;
+  border-radius: 0.4rem;
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+  border: 1px solid rgba(99, 102, 241, 0.16);
+}
+
+.dark .prose-tech :not(pre) > code {
+  background: rgba(129, 140, 248, 0.14);
+  color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.22);
+}
+
+.prose-tech hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-card);
+  margin: 2rem 0;
+}
+
+.prose-tech table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+.prose-tech th,
+.prose-tech td {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-card);
+  text-align: left;
+}
+
+.prose-tech th {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.prose-tech img {
+  border-radius: 0.875rem;
+  border: 1px solid var(--border-card);
+  margin: 1.5rem 0;
+}

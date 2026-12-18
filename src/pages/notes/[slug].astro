@@ -1,0 +1,137 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { estimateReadingTime, formatDate } from '../../utils/format';
+
+export async function getStaticPaths() {
+  const notes = (await getCollection('notes'))
+    .filter((n) => !n.data.draft)
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  return notes.map((note, idx) => ({
+    params: { slug: note.id },
+    props: {
+      note,
+      prevNote: notes[idx + 1] ?? null,
+      nextNote: notes[idx - 1] ?? null,
+    },
+  }));
+}
+
+const { note, prevNote, nextNote } = Astro.props;
+const { Content, headings } = await render(note);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const { data } = note;
+---
+
+<BaseLayout title={data.title} description={data.description} wide={tocHeadings.length > 0}>
+  <div class="mb-6">
+    <a
+      href="/notes"
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+    >
+      ← 返回技术文档列表
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <article class={tocHeadings.length > 0 ? 'lg:col-span-9' : 'lg:col-span-12'}>
+      <header class="mb-8">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="rounded-full border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">
+            {data.category}
+          </span>
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+            发布于 {formatDate(data.date)}
+          </span>
+          {
+            data.updated && (
+              <span class="font-mono text-xs text-slate-400 dark:text-slate-500">
+                · 更新于 {formatDate(data.updated)}
+              </span>
+            )
+          }
+          <span class="text-xs text-slate-400 dark:text-slate-500">
+            · {estimateReadingTime(note.body ?? '')}
+          </span>
+        </div>
+
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          {data.title}
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          {data.description}
+        </p>
+
+        {
+          data.tags.length > 0 && (
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {data.tags.map((tag) => (
+                <span class="rounded-md bg-slate-900/[0.05] px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      <div class="bento-card p-6 sm:p-9">
+        <div class="prose-tech max-w-none">
+          <Content />
+        </div>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      {
+        (prevNote || nextNote) && (
+          <nav class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="相邻文章">
+            {prevNote ? (
+              <a href={`/notes/${prevNote.id}`} class="bento-card group p-4">
+                <div class="font-mono text-[11px] text-slate-400">← 上一篇</div>
+                <div class="mt-1 text-sm font-semibold text-slate-900 transition group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-300">
+                  {prevNote.data.title}
+                </div>
+              </a>
+            ) : (
+              <div></div>
+            )}
+            {nextNote && (
+              <a href={`/notes/${nextNote.id}`} class="bento-card group p-4 text-right">
+                <div class="font-mono text-[11px] text-slate-400">下一篇 →</div>
+                <div class="mt-1 text-sm font-semibold text-slate-900 transition group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-300">
+                  {nextNote.data.title}
+                </div>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </article>
+
+    <!-- Sticky Table of Contents -->
+    {
+      tocHeadings.length > 0 && (
+        <aside class="hidden lg:col-span-3 lg:block">
+          <div class="sticky top-24 rounded-2xl border border-slate-900/8 bg-white/60 p-4 backdrop-blur-md dark:border-white/8 dark:bg-white/[0.025]">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              目录 · On this page
+            </div>
+            <ul class="mt-3 space-y-2 text-xs">
+              {tocHeadings.map((heading) => (
+                <li class={heading.depth === 3 ? 'pl-3' : ''}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="block leading-snug text-slate-600 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      )
+    }
+  </div>
+</BaseLayout>

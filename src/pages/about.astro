@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.author} 以及 ${SITE.shortTitle}。`}>
+  <header class="mb-8">
+    <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+      About
+    </p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      关于我与这个数字游乐场
+    </h1>
+  </header>
+
+  <section class="grid grid-cols-1 gap-4 md:grid-cols-12">
+    <div class="bento-card p-6 sm:p-8 md:col-span-8">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">你好，我是 {SITE.author}</h2>
+      <div class="mt-4 space-y-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        <p>
+          欢迎来到 <span class="font-mono text-indigo-600 dark:text-indigo-300">songchenguang.com</span>。
+          这个网站最早建于 2019 年，沉睡了几年后，现在用 <strong>Astro</strong> 重新搭建，定位为一个轻松、杂食、低摩擦的个人空间。
+        </p>
+        <p>
+          比起传统严肃的博客，这里更像一个 <strong>Vibe Coding 游乐场</strong>：随时把突然冒出来的点子做成前端小游戏、效率小工具、视觉小实验放上来，同时把折腾过程中有意思的技术文档和笔记沉淀下来。
+        </p>
+        <p>
+          如果你在这里发现好玩的小东西，或者对某个实现感兴趣，欢迎在 GitHub 上找我交流！
+        </p>
+      </div>
+    </div>
+
+    <div class="bento-card flex flex-col justify-between p-6 md:col-span-4">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-wider text-slate-400">Quick Links</div>
+        <div class="mt-4 space-y-2.5 text-sm">
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between rounded-xl border border-slate-900/10 px-3.5 py-2.5 text-slate-700 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-indigo-300"
+          >
+            <span>GitHub</span>
+            <span class="font-mono text-xs opacity-65">{SITE.handle} ↗</span>
+          </a>
+          <a
+            href={SITE.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between rounded-xl border border-slate-900/10 px-3.5 py-2.5 text-slate-700 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-indigo-300"
+          >
+            <span>本站源码</span>
+            <span class="font-mono text-xs opacity-65">Astro ↗</span>
+          </a>
+          <a
+            href="/rss.xml"
+            class="flex items-center justify-between rounded-xl border border-slate-900/10 px-3.5 py-2.5 text-slate-700 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-indigo-300"
+          >
+            <span>RSS 订阅</span>
+            <span class="font-mono text-xs opacity-65">/rss.xml</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-xl border border-emerald-500/20 bg-emerald-500/8 px-3.5 py-2.5 font-mono text-xs text-emerald-700 dark:text-emerald-300">
+        ● 状态：{SITE.status}
+      </div>
+    </div>
+
+    <div class="bento-card p-6 sm:p-8 md:col-span-12">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">本站技术方案</h2>
+      <div class="mt-4 grid grid-cols-1 gap-4 text-sm text-slate-600 dark:text-slate-300 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-900/8 bg-slate-900/[0.02] p-4 dark:border-white/8 dark:bg-white/[0.02]">
+          <div class="font-mono text-xs text-indigo-500 dark:text-indigo-300">01 / FRAMEWORK</div>
+          <div class="mt-1 font-semibold text-slate-900 dark:text-white">Astro + Tailwind v4</div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            零冗余 JS 的纯静态产物，首屏加载快，同时支持任意前端小游戏与 Markdown 共存。
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-900/8 bg-slate-900/[0.02] p-4 dark:border-white/8 dark:bg-white/[0.02]">
+          <div class="font-mono text-xs text-sky-500 dark:text-sky-300">02 / PLAYGROUND</div>
+          <div class="mt-1 font-semibold text-slate-900 dark:text-white">独立沙盒作品区</div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            每个 Vibe Coding 小游戏/小工具都可直接丢进 <code class="font-mono">public/lab/</code> 或从独立仓库挂子路径上线。
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-900/8 bg-slate-900/[0.02] p-4 dark:border-white/8 dark:bg-white/[0.02]">
+          <div class="font-mono text-xs text-emerald-500 dark:text-emerald-300">03 / DEPLOY</div>
+          <div class="mt-1 font-semibold text-slate-900 dark:text-white">GitHub Actions + Pages</div>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            推送代码至 <code class="font-mono">master</code> 分支后自动构建并发布到 <code class="font-mono">songchenguang.com</code>。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

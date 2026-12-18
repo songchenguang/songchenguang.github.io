@@ -1,0 +1,27 @@
+export const SITE = {
+  name: 'songchenguang',
+  title: "Chen's Lab · 作品集 & 技术笔记",
+  shortTitle: "Chen's Lab",
+  description: '个人数字游乐场 —— 收录 Vibe Coding 前端小游戏、实用小工具、创意实验与技术文档。',
+  url: 'https://songchenguang.com',
+  author: '宋晨光',
+  handle: '@songchenguang',
+  location: 'China',
+  status: 'Vibe Coding · 持续折腾中',
+  github: 'https://github.com/songchenguang',
+  repo: 'https://github.com/songchenguang/songchenguang.github.io',
+  nav: [
+    { label: '首页', href: '/' },
+    { label: '作品', href: '/works' },
+    { label: '文档', href: '/notes' },
+    { label: '关于', href: '/about' },
+  ],
+  stack: [
+    'Astro',
+    'TypeScript',
+    'HTML5 Canvas',
+    'Tailwind CSS',
+    'Markdown',
+    'GitHub Actions',
+  ],
+} as const;

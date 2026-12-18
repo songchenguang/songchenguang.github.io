@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  wide = false,
+} = Astro.props;
+
+const fullTitle = title === SITE.title ? title : `${title} · ${SITE.shortTitle}`;
+const canonicalURL = new URL(Astro.url.pathname, SITE.url);
+---
+
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07080d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'dark');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      })();
+    </script>
+  </head>
+  <body class="relative flex min-h-screen flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+    <!-- Ambient background grid & Linear aurora glow -->
+    <div class="pointer-events-none fixed inset-0 -z-20 bg-grid-pattern opacity-70 dark:opacity-100"></div>
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] opacity-60 dark:opacity-100"
+      style="background: radial-gradient(60% 55% at 50% 0%, rgba(99, 102, 241, 0.22), rgba(56, 189, 248, 0.08) 45%, transparent 78%);"
+    ></div>
+    <div
+      class="pointer-events-none fixed right-[-12%] top-[24%] -z-10 h-[380px] w-[380px] rounded-full blur-3xl opacity-20 dark:opacity-30"
+      style="background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);"
+    ></div>
+
+    <Navbar />
+
+    <main class={`mx-auto w-full flex-1 px-4 pb-20 pt-28 sm:px-6 ${wide ? 'max-w-6xl' : 'max-w-5xl'}`}>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Smooth delegated spotlight pointer tracker for all .bento-card elements -->
+    <script is:inline>
+      (() => {
+        const cards = document.querySelectorAll('.bento-card');
+        if (!cards.length) return;
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            for (const card of cards) {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              card.style.setProperty('--mouse-x', `${x}px`);
+              card.style.setProperty('--mouse-y', `${y}px`);
+            }
+          },
+          { passive: true }
+        );
+      })();
+    </script>
+  </body>
+</html>

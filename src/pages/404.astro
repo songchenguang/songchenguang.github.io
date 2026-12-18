@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 · 页面不存在">
+  <section class="mx-auto max-w-lg py-16 text-center">
+    <div class="bento-card p-10">
+      <div class="font-mono text-6xl font-bold bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
+        404
+      </div>
+      <h1 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">这个坐标暂时还是空白</h1>
+      <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        你要找的页面可能已经移动，或者还在下一波 Vibe Coding 的路上。
+      </p>
+      <div class="mt-6 flex justify-center gap-3">
+        <a
+          href="/"
+          class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-300"
+        >
+          返回首页
+        </a>
+        <a
+          href="/works"
+          class="rounded-xl border border-slate-900/12 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-500/40 dark:border-white/12 dark:text-slate-200"
+        >
+          去游乐场逛逛
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

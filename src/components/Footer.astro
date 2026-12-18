@@ -1,0 +1,28 @@
+---
+import { SITE } from '../config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-900/8 py-8 dark:border-white/8">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-6">
+    <div class="flex items-center gap-2 font-mono">
+      <span class="inline-block h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+      <span>© {year} {SITE.name}.com</span>
+      <span class="opacity-40">·</span>
+      <span>Built with Astro</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="/works" class="transition hover:text-slate-900 dark:hover:text-white">游乐场</a>
+      <a href="/notes" class="transition hover:text-slate-900 dark:hover:text-white">技术文档</a>
+      <a href="/rss.xml" class="transition hover:text-slate-900 dark:hover:text-white">RSS</a>
+      <a
+        href={SITE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition hover:text-slate-900 dark:hover:text-white"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</footer>

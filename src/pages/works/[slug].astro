@@ -1,0 +1,177 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ACCENT_STYLES, formatDate } from '../../utils/format';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+const { data } = work;
+const accent = ACCENT_STYLES[data.accent] ?? ACCENT_STYLES.indigo;
+
+const aspectClass =
+  data.aspect === '16/9'
+    ? 'aspect-video'
+    : data.aspect === '4/3'
+      ? 'aspect-[4/3]'
+      : data.aspect === 'tall'
+        ? 'h-[640px]'
+        : 'aspect-[16/10]';
+---
+
+<BaseLayout title={data.title} description={data.description} wide={Boolean(data.playUrl && data.embed)}>
+  <div class="mb-6">
+    <a
+      href="/works"
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+    >
+      ← 返回作品与游乐场
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+    <div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${accent.badge}`}>
+          {data.icon} {data.category}
+        </span>
+        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+          {formatDate(data.date)}
+        </span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-600 dark:text-emerald-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          {data.status}
+        </span>
+      </div>
+
+      <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        {data.title}
+      </h1>
+      <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        {data.description}
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {
+          data.tags.map((tag) => (
+            <span class="rounded-md bg-slate-900/[0.05] px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+              {tag}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex shrink-0 flex-wrap gap-2.5">
+      {
+        data.playUrl && (
+          <a
+            href={data.playUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-300"
+          >
+            <span>新标签全屏打开</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      {
+        data.repoUrl && (
+          <a
+            href={data.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/12 bg-white/70 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-indigo-500/40 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-indigo-400/40"
+          >
+            <span>查看源码 ↗</span>
+          </a>
+        )
+      }
+    </div>
+  </header>
+
+  <!-- Interactive Embedded Live Stage -->
+  {
+    data.playUrl && data.embed && (
+      <section class="bento-card mb-10 overflow-hidden p-0">
+        <div class="flex items-center justify-between border-b border-slate-900/10 bg-slate-100/80 px-4 py-2.5 dark:border-white/10 dark:bg-white/[0.03]">
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-2 font-mono text-xs text-slate-500 dark:text-slate-400">
+              {data.playUrl}
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="reload-stage"
+              type="button"
+              class="cursor-pointer rounded-lg border border-slate-900/10 px-2.5 py-1 font-mono text-[11px] text-slate-600 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-white/10 dark:text-slate-300 dark:hover:text-white"
+            >
+              ↻ 重置
+            </button>
+            <button
+              id="fullscreen-stage"
+              type="button"
+              class="cursor-pointer rounded-lg border border-slate-900/10 px-2.5 py-1 font-mono text-[11px] text-slate-600 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-white/10 dark:text-slate-300 dark:hover:text-white"
+            >
+              ⛶ 全屏
+            </button>
+          </div>
+        </div>
+        <div id="stage-wrapper" class={`relative w-full bg-[#06070c] min-h-[460px] ${aspectClass}`}>
+          <iframe
+            id="work-stage-iframe"
+            src={data.playUrl}
+            title={data.title}
+            class="h-full w-full border-0"
+            loading="eager"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Dev Notes / Markdown Content -->
+  <article class="bento-card p-6 sm:p-8">
+    <div class="prose-tech max-w-none">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const iframe = document.getElementById('work-stage-iframe');
+    const wrapper = document.getElementById('stage-wrapper');
+    const reloadBtn = document.getElementById('reload-stage');
+    const fsBtn = document.getElementById('fullscreen-stage');
+
+    if (reloadBtn && iframe instanceof HTMLIFrameElement) {
+      reloadBtn.addEventListener('click', () => {
+        iframe.src = iframe.src;
+      });
+    }
+
+    if (fsBtn && wrapper) {
+      fsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.();
+        } else {
+          wrapper.requestFullscreen?.();
+        }
+      });
+    }
+  })();
+</script>
